@@ -1,0 +1,35 @@
+{
+  "method": "Word-weighted latest line/passage scores, unknown lines zero, includes immediate retries; passage accuracy allocated uniformly over target lines. Whole-poem scores plotted separately. No forgetting model.",
+  "counts": {
+    "19": {
+      "component_attempts": 48,
+      "reference_words": 117,
+      "whole_tests": 9
+    },
+    "52": {
+      "component_attempts": 55,
+      "reference_words": 111,
+      "whole_tests": 8
+    },
+    "12": {
+      "component_attempts": 76,
+      "reference_words": 118,
+      "whole_tests": 9
+    },
+    "35": {
+      "component_attempts": 63,
+      "reference_words": 106,
+      "whole_tests": 6
+    },
+    "90": {
+      "component_attempts": 87,
+      "reference_words": 122,
+      "whole_tests": 6
+    },
+    "147": {
+      "component_attempts": 78,
+      "reference_words": 108,
+      "whole_tests": 5
+    }
+  }
+}

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="1260" viewBox="0 0 1460 1260"><rect width="1460" height="1260" fill="white"/><style>text{font-family:Arial,Helvetica,sans-serif;fill:#172b35}.muted{fill:#64747b}</style>
+<text x="75" y="48" font-size="31" text-anchor="start" font-weight="bold" class="">Time to 90%: whole-poem recall only</text>
+<text x="75" y="84" font-size="17" text-anchor="start" font-weight="normal" class="muted">Active time spent on each sonnet; breaks and other poems are excluded. Sonnet 43 is excluded.</text>
+<text x="75" y="137" font-size="22" text-anchor="start" font-weight="bold" class="">1  Time to the first qualifying whole-poem attempt</text>
+<line x1="195.0" y1="166" x2="195.0" y2="532" stroke="#dce4e7" stroke-width="1"/>
+<text x="195.0" y="558" font-size="14" text-anchor="middle" font-weight="normal" class="muted">0</text>
+<line x1="429.0" y1="166" x2="429.0" y2="532" stroke="#dce4e7" stroke-width="1"/>
+<text x="429.0" y="558" font-size="14" text-anchor="middle" font-weight="normal" class="muted">15</text>
+<line x1="663.0" y1="166" x2="663.0" y2="532" stroke="#dce4e7" stroke-width="1"/>
+<text x="663.0" y="558" font-size="14" text-anchor="middle" font-weight="normal" class="muted">30</text>
+<line x1="897.0" y1="166" x2="897.0" y2="532" stroke="#dce4e7" stroke-width="1"/>
+<text x="897.0" y="558" font-size="14" text-anchor="middle" font-weight="normal" class="muted">45</text>
+<line x1="1131.0" y1="166" x2="1131.0" y2="532" stroke="#dce4e7" stroke-width="1"/>
+<text x="1131.0" y="558" font-size="14" text-anchor="middle" font-weight="normal" class="muted">60</text>
+<line x1="1365.0" y1="166" x2="1365.0" y2="532" stroke="#dce4e7" stroke-width="1"/>
+<text x="1365.0" y="558" font-size="14" text-anchor="middle" font-weight="normal" class="muted">75</text>
+<text x="175" y="196" font-size="17" text-anchor="end" font-weight="normal" class="">Sonnet 19</text>
+<line x1="195.0" y1="191" x2="672.07322" y2="191" stroke="#0072b2" stroke-width="10"/>
+<circle cx="672.07322" cy="191" r="7" fill="#0072b2"/>
+<text x="687.07322" y="196" font-size="16" text-anchor="start" font-weight="bold" class="">30.6 min</text>
+<text x="175" y="258" font-size="17" text-anchor="end" font-weight="normal" class="">Sonnet 52</text>
+<line x1="195.0" y1="253" x2="710.0938" y2="253" stroke="#d55e00" stroke-width="10"/>
+<circle cx="710.0938" cy="253" r="7" fill="#d55e00"/>
+<text x="725.0938" y="258" font-size="16" text-anchor="start" font-weight="bold" class="">33.0 min</text>
+<text x="175" y="320" font-size="17" text-anchor="end" font-weight="normal" class="">Sonnet 12</text>
+<line x1="195.0" y1="315" x2="825.42096" y2="315" stroke="#009e73" stroke-width="10"/>
+<circle cx="825.42096" cy="315" r="7" fill="#009e73"/>
+<text x="840.42096" y="320" font-size="16" text-anchor="start" font-weight="bold" class="">40.4 min</text>
+<text x="175" y="382" font-size="17" text-anchor="end" font-weight="normal" class="">Sonnet 35</text>
+<line x1="195.0" y1="377" x2="701.15162" y2="377" stroke="#8b5aa6" stroke-width="10"/>
+<circle cx="701.15162" cy="377" r="7" fill="#8b5aa6"/>
+<text x="716.15162" y="382" font-size="16" text-anchor="start" font-weight="bold" class="">32.4 min</text>
+<text x="175" y="444" font-size="17" text-anchor="end" font-weight="normal" class="">Sonnet 90</text>
+<line x1="195.0" y1="439" x2="823.8666799999999" y2="439" stroke="#bb8500" stroke-width="10"/>
+<circle cx="823.8666799999999" cy="439" r="7" fill="#bb8500"/>
+<text x="838.8666799999999" y="444" font-size="16" text-anchor="start" font-weight="bold" class="">40.3 min</text>
+<text x="175" y="506" font-size="17" text-anchor="end" font-weight="normal" class="">Sonnet 147</text>
+<line x1="195.0" y1="501" x2="1281.23138" y2="501" stroke="#d65385" stroke-width="10"/>
+<circle cx="1281.23138" cy="501" r="7" fill="#d65385"/>
+<text x="1296.23138" y="506" font-size="16" text-anchor="start" font-weight="bold" class="">69.6 min</text>
+<text x="780" y="595" font-size="17" text-anchor="middle" font-weight="normal" class="">Active minutes on that sonnet</text>
+<text x="75" y="663" font-size="21" text-anchor="start" font-weight="bold" class="">2  Whole-poem scores up to the first 90%</text>
+<text x="795" y="663" font-size="21" text-anchor="start" font-weight="bold" class="">3  Number reaching 90% by each time</text>
+<line x1="85" y1="698" x2="107" y2="698" stroke="#0072b2" stroke-width="3"/>
+<text x="115" y="703" font-size="14" text-anchor="start" font-weight="normal" class="">19</text>
+<line x1="285" y1="698" x2="307" y2="698" stroke="#d55e00" stroke-width="3"/>
+<text x="315" y="703" font-size="14" text-anchor="start" font-weight="normal" class="">52</text>
+<line x1="485" y1="698" x2="507" y2="698" stroke="#009e73" stroke-width="3"/>
+<text x="515" y="703" font-size="14" text-anchor="start" font-weight="normal" class="">12</text>
+<line x1="85" y1="723" x2="107" y2="723" stroke="#8b5aa6" stroke-width="3"/>
+<text x="115" y="728" font-size="14" text-anchor="start" font-weight="normal" class="">35</text>
+<line x1="285" y1="723" x2="307" y2="723" stroke="#bb8500" stroke-width="3"/>
+<text x="315" y="728" font-size="14" text-anchor="start" font-weight="normal" class="">90</text>
+<line x1="485" y1="723" x2="507" y2="723" stroke="#d65385" stroke-width="3"/>
+<text x="515" y="728" font-size="14" text-anchor="start" font-weight="normal" class="">147</text>
+<line x1="100" y1="1095.0" x2="670" y2="1095.0" stroke="#dce4e7" stroke-width="1"/>
+<text x="88" y="1100.0" font-size="14" text-anchor="end" font-weight="normal" class="muted">0%</text>
+<line x1="100" y1="1016.4285714285714" x2="670" y2="1016.4285714285714" stroke="#dce4e7" stroke-width="1"/>
+<text x="88" y="1021.4285714285714" font-size="14" text-anchor="end" font-weight="normal" class="muted">25%</text>
+<line x1="100" y1="937.8571428571429" x2="670" y2="937.8571428571429" stroke="#dce4e7" stroke-width="1"/>
+<text x="88" y="942.8571428571429" font-size="14" text-anchor="end" font-weight="normal" class="muted">50%</text>
+<line x1="100" y1="859.2857142857142" x2="670" y2="859.2857142857142" stroke="#dce4e7" stroke-width="1"/>
+<text x="88" y="864.2857142857142" font-size="14" text-anchor="end" font-weight="normal" class="muted">75%</text>
+<line x1="100" y1="780.7142857142858" x2="670" y2="780.7142857142858" stroke="#dce4e7" stroke-width="1"/>
+<text x="88" y="785.7142857142858" font-size="14" text-anchor="end" font-weight="normal" class="muted">100%</text>
+<text x="100.0" y="1120" font-size="14" text-anchor="middle" font-weight="normal" class="muted">0</text>
+<text x="214.0" y="1120" font-size="14" text-anchor="middle" font-weight="normal" class="muted">15</text>
+<text x="328.0" y="1120" font-size="14" text-anchor="middle" font-weight="normal" class="muted">30</text>
+<text x="442.0" y="1120" font-size="14" text-anchor="middle" font-weight="normal" class="muted">45</text>
+<text x="556.0" y="1120" font-size="14" text-anchor="middle" font-weight="normal" class="muted">60</text>
+<text x="670.0" y="1120" font-size="14" text-anchor="middle" font-weight="normal" class="muted">75</text>
+<line x1="100" y1="812.1428571428571" x2="670" y2="812.1428571428571" stroke="#64747b" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="666" y="804.1428571428571" font-size="14" text-anchor="end" font-weight="normal" class="muted">90%</text>
+<polyline points="100.00,1095.00 241.12,1076.20 285.07,818.32 332.42,796.83" fill="none" stroke="#0072b2" stroke-width="2.5"/>
+<circle cx="241.1168" cy="1076.1965811965813" r="4" fill="#0072b2"/>
+<circle cx="285.06709333333333" cy="818.3211233211234" r="4" fill="#0072b2"/>
+<circle cx="332.4202866666667" cy="796.8315018315018" r="4" fill="#0072b2"/>
+<polyline points="100.00,1095.00 314.52,814.69 350.94,797.70" fill="none" stroke="#d55e00" stroke-width="2.5"/>
+<circle cx="314.51646" cy="814.6911196911196" r="4" fill="#d55e00"/>
+<circle cx="350.9431333333333" cy="797.7027027027027" r="4" fill="#d55e00"/>
+<polyline points="100.00,1095.00 182.55,1017.76 283.63,911.22 407.13,810.01" fill="none" stroke="#009e73" stroke-width="2.5"/>
+<circle cx="182.55373333333333" cy="1017.7602905569007" r="4" fill="#009e73"/>
+<circle cx="283.6256266666667" cy="911.2227602905568" r="4" fill="#009e73"/>
+<circle cx="407.12816000000004" cy="810.0121065375303" r="4" fill="#009e73"/>
+<polyline points="100.00,1095.00 346.59,786.64" fill="none" stroke="#8b5aa6" stroke-width="2.5"/>
+<circle cx="346.58668666666665" cy="786.644204851752" r="4" fill="#8b5aa6"/>
+<polyline points="100.00,1095.00 406.37,791.02" fill="none" stroke="#bb8500" stroke-width="2.5"/>
+<circle cx="406.3709466666666" cy="791.0187353629976" r="4" fill="#bb8500"/>
+<polyline points="100.00,1095.00 629.19,783.62" fill="none" stroke="#d65385" stroke-width="2.5"/>
+<circle cx="629.1896466666667" cy="783.6243386243386" r="4" fill="#d65385"/>
+<text x="385.0" y="1154" font-size="16" text-anchor="middle" font-weight="normal" class="">Active minutes on that sonnet</text>
+<line x1="835" y1="1095.0" x2="1385" y2="1095.0" stroke="#dce4e7" stroke-width="1"/>
+<text x="823" y="1100.0" font-size="14" text-anchor="end" font-weight="normal" class="muted">0</text>
+<line x1="835" y1="1042.6190476190477" x2="1385" y2="1042.6190476190477" stroke="#dce4e7" stroke-width="1"/>
+<text x="823" y="1047.6190476190477" font-size="14" text-anchor="end" font-weight="normal" class="muted">1</text>
+<line x1="835" y1="990.2380952380952" x2="1385" y2="990.2380952380952" stroke="#dce4e7" stroke-width="1"/>
+<text x="823" y="995.2380952380952" font-size="14" text-anchor="end" font-weight="normal" class="muted">2</text>
+<line x1="835" y1="937.8571428571429" x2="1385" y2="937.8571428571429" stroke="#dce4e7" stroke-width="1"/>
+<text x="823" y="942.8571428571429" font-size="14" text-anchor="end" font-weight="normal" class="muted">3</text>
+<line x1="835" y1="885.4761904761905" x2="1385" y2="885.4761904761905" stroke="#dce4e7" stroke-width="1"/>
+<text x="823" y="890.4761904761905" font-size="14" text-anchor="end" font-weight="normal" class="muted">4</text>
+<line x1="835" y1="833.0952380952381" x2="1385" y2="833.0952380952381" stroke="#dce4e7" stroke-width="1"/>
+<text x="823" y="838.0952380952381" font-size="14" text-anchor="end" font-weight="normal" class="muted">5</text>
+<line x1="835" y1="780.7142857142858" x2="1385" y2="780.7142857142858" stroke="#dce4e7" stroke-width="1"/>
+<text x="823" y="785.7142857142858" font-size="14" text-anchor="end" font-weight="normal" class="muted">6</text>
+<text x="835.0" y="1120" font-size="14" text-anchor="middle" font-weight="normal" class="muted">0</text>
+<text x="945.0" y="1120" font-size="14" text-anchor="middle" font-weight="normal" class="muted">15</text>
+<text x="1055.0" y="1120" font-size="14" text-anchor="middle" font-weight="normal" class="muted">30</text>
+<text x="1165.0" y="1120" font-size="14" text-anchor="middle" font-weight="normal" class="muted">45</text>
+<text x="1275.0" y="1120" font-size="14" text-anchor="middle" font-weight="normal" class="muted">60</text>
+<text x="1385.0" y="1120" font-size="14" text-anchor="middle" font-weight="normal" class="muted">75</text>
+<circle cx="1059.2651888888888" cy="1042.6190476190477" r="5" fill="#247c9d"/>
+<circle cx="1072.9345222222223" cy="990.2380952380952" r="5" fill="#247c9d"/>
+<circle cx="1077.1381111111111" cy="937.8571428571429" r="5" fill="#247c9d"/>
+<circle cx="1130.6210888888888" cy="885.4761904761905" r="5" fill="#247c9d"/>
+<circle cx="1131.3517333333334" cy="833.0952380952381" r="5" fill="#247c9d"/>
+<circle cx="1345.621588888889" cy="780.7142857142858" r="5" fill="#247c9d"/>
+<polyline points="835.00,1095.00 1059.27,1095.00 1059.27,1042.62 1072.93,1042.62 1072.93,990.24 1077.14,990.24 1077.14,937.86 1130.62,937.86 1130.62,885.48 1131.35,885.48 1131.35,833.10 1345.62,833.10 1345.62,780.71 1385.00,780.71" fill="none" stroke="#247c9d" stroke-width="2.5"/>
+<text x="835" y="747" font-size="14" text-anchor="start" font-weight="normal" class="muted">Number of sonnets (out of six)</text>
+<text x="1110.0" y="1154" font-size="16" text-anchor="middle" font-weight="normal" class="">Active minutes on each individual sonnet</text>
+<text x="75" y="1202" font-size="15" text-anchor="start" font-weight="normal" class="muted">First observed whole-poem score ≥90%, not necessarily the earliest time you could have achieved it.</text>
+<text x="75" y="1227" font-size="15" text-anchor="start" font-weight="normal" class="muted">Panel 2 starts at your known zero baseline; connecting lines guide the eye between tests. No line-level estimates are included.</text>
+</svg>

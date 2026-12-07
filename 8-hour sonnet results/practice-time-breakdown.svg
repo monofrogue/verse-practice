@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1070" viewBox="0 0 1400 1070"><rect width="1400" height="1070" fill="white"/><style>text{font-family:Arial,Helvetica,sans-serif;fill:#172b35}.muted{fill:#64747b}</style>
+<text x="75" y="47" font-size="31" text-anchor="start" font-weight="bold" class="">Where did the practice time go?</text>
+<text x="75" y="83" font-size="17" text-anchor="start" font-weight="normal" class="muted">Six sonnets, excluding 43. Active time only; breaks and the final exam are excluded.</text>
+<text x="75" y="140" font-size="22" text-anchor="start" font-weight="bold" class="">1  Practice continued after the first 90% whole-poem score</text>
+<rect x="85" y="166" width="20" height="16" fill="#245f78"/>
+<text x="115" y="180" font-size="16" text-anchor="start" font-weight="normal" class="">Before first ≥90% result</text>
+<rect x="470" y="166" width="20" height="16" fill="#d69c58"/>
+<text x="500" y="180" font-size="16" text-anchor="start" font-weight="normal" class="">Further practice after that result</text>
+<line x1="185.0" y1="207" x2="185.0" y2="603" stroke="#e0e7e9" stroke-width="1"/>
+<text x="185.0" y="629" font-size="14" text-anchor="middle" font-weight="normal" class="muted">0</text>
+<line x1="368.3333333333333" y1="207" x2="368.3333333333333" y2="603" stroke="#e0e7e9" stroke-width="1"/>
+<text x="368.3333333333333" y="629" font-size="14" text-anchor="middle" font-weight="normal" class="muted">15</text>
+<line x1="551.6666666666666" y1="207" x2="551.6666666666666" y2="603" stroke="#e0e7e9" stroke-width="1"/>
+<text x="551.6666666666666" y="629" font-size="14" text-anchor="middle" font-weight="normal" class="muted">30</text>
+<line x1="735.0" y1="207" x2="735.0" y2="603" stroke="#e0e7e9" stroke-width="1"/>
+<text x="735.0" y="629" font-size="14" text-anchor="middle" font-weight="normal" class="muted">45</text>
+<line x1="918.3333333333333" y1="207" x2="918.3333333333333" y2="603" stroke="#e0e7e9" stroke-width="1"/>
+<text x="918.3333333333333" y="629" font-size="14" text-anchor="middle" font-weight="normal" class="muted">60</text>
+<line x1="1101.6666666666667" y1="207" x2="1101.6666666666667" y2="603" stroke="#e0e7e9" stroke-width="1"/>
+<text x="1101.6666666666667" y="629" font-size="14" text-anchor="middle" font-weight="normal" class="muted">75</text>
+<line x1="1285.0" y1="207" x2="1285.0" y2="603" stroke="#e0e7e9" stroke-width="1"/>
+<text x="1285.0" y="629" font-size="14" text-anchor="middle" font-weight="normal" class="muted">90</text>
+<text x="165" y="250" font-size="17" text-anchor="end" font-weight="normal" class="">Sonnet 19</text>
+<rect x="185.0" y="226" width="373.7753148148147" height="36" fill="#245f78"/>
+<rect x="558.7753148148147" y="226" width="285.6111296296298" height="36" fill="#d69c58"/>
+<text x="371.88765740740735" y="250" text-anchor="middle" font-family="Arial" font-size="16" style="fill:white">30.6</text>
+<text x="701.5808796296296" y="250" font-size="16" text-anchor="middle" font-weight="normal" class="">23.4</text>
+<text x="856.3864444444445" y="250" font-size="16" text-anchor="start" font-weight="bold" class="">53.9</text>
+<text x="165" y="313" font-size="17" text-anchor="end" font-weight="normal" class="">Sonnet 52</text>
+<rect x="185.0" y="289" width="403.56351851851855" height="36" fill="#245f78"/>
+<rect x="588.5635185185185" y="289" width="442.46033333333344" height="36" fill="#d69c58"/>
+<text x="386.7817592592593" y="313" text-anchor="middle" font-family="Arial" font-size="16" style="fill:white">33.0</text>
+<text x="809.7936851851852" y="313" font-size="16" text-anchor="middle" font-weight="normal" class="">36.2</text>
+<text x="1043.023851851852" y="313" font-size="16" text-anchor="start" font-weight="bold" class="">69.2</text>
+<text x="165" y="376" font-size="17" text-anchor="end" font-weight="normal" class="">Sonnet 12</text>
+<rect x="185.0" y="352" width="493.9195555555556" height="36" fill="#245f78"/>
+<rect x="678.9195555555556" y="352" width="390.0007222222222" height="36" fill="#d69c58"/>
+<text x="431.9597777777778" y="376" text-anchor="middle" font-family="Arial" font-size="16" style="fill:white">40.4</text>
+<text x="873.9199166666667" y="376" font-size="16" text-anchor="middle" font-weight="normal" class="">31.9</text>
+<text x="1080.9202777777778" y="376" font-size="16" text-anchor="start" font-weight="bold" class="">72.3</text>
+<text x="165" y="439" font-size="17" text-anchor="end" font-weight="normal" class="">Sonnet 35</text>
+<rect x="185.0" y="415" width="396.55753703703704" height="36" fill="#245f78"/>
+<rect x="581.557537037037" y="415" width="459.8134444444445" height="36" fill="#d69c58"/>
+<text x="383.2787685185185" y="439" text-anchor="middle" font-family="Arial" font-size="16" style="fill:white">32.4</text>
+<text x="811.4642592592593" y="439" font-size="16" text-anchor="middle" font-weight="normal" class="">37.6</text>
+<text x="1053.3709814814815" y="439" font-size="16" text-anchor="start" font-weight="bold" class="">70.1</text>
+<text x="165" y="502" font-size="17" text-anchor="end" font-weight="normal" class="">Sonnet 90</text>
+<rect x="185.0" y="478" width="492.7018148148147" height="36" fill="#245f78"/>
+<rect x="677.7018148148147" y="478" width="375.22955555555586" height="36" fill="#d69c58"/>
+<text x="431.35090740740736" y="502" text-anchor="middle" font-family="Arial" font-size="16" style="fill:white">40.3</text>
+<text x="865.3165925925925" y="502" font-size="16" text-anchor="middle" font-weight="normal" class="">30.7</text>
+<text x="1064.9313703703706" y="502" font-size="16" text-anchor="start" font-weight="bold" class="">71.0</text>
+<text x="165" y="565" font-size="17" text-anchor="end" font-weight="normal" class="">Sonnet 147</text>
+<rect x="185.0" y="541" width="851.0359814814815" height="36" fill="#245f78"/>
+<rect x="1036.0359814814815" y="541" width="161.2235370370372" height="36" fill="#d69c58"/>
+<text x="610.5179907407407" y="565" text-anchor="middle" font-family="Arial" font-size="16" style="fill:white">69.6</text>
+<text x="1116.64775" y="565" font-size="16" text-anchor="middle" font-weight="normal" class="">13.2</text>
+<text x="1209.2595185185187" y="565" font-size="16" text-anchor="start" font-weight="bold" class="">82.8</text>
+<text x="735" y="667" font-size="17" text-anchor="middle" font-weight="normal" class="">Active minutes on that sonnet</text>
+<text x="75" y="727" font-size="22" text-anchor="start" font-weight="bold" class="">2  Whole-poem attempts and feedback occupied half of this practice</text>
+<text x="75" y="759" font-size="16" text-anchor="start" font-weight="normal" class="muted">Total recorded practice on these six poems: 419.4 minutes.</text>
+<rect x="85" y="791" width="520.1936847188655" height="59" fill="#245f78"/>
+<text x="345.09684235943274" y="827" text-anchor="middle" font-family="Arial" font-size="17" style="fill:white">180.3</text>
+<rect x="605.1936847188655" y="791" width="92.58208922838627" height="59" fill="#81adbd"/>
+<text x="651.4847293330586" y="827" text-anchor="middle" font-family="Arial" font-size="17" fill="#172b35">32.1</text>
+<rect x="697.7757739472518" y="791" width="597.2242260527482" height="59" fill="#d9e1e5"/>
+<text x="996.3878869736259" y="827" text-anchor="middle" font-family="Arial" font-size="17" fill="#172b35">207.0</text>
+<rect x="85" y="884" width="17" height="17" fill="#245f78"/>
+<text x="113" y="898" font-size="16" text-anchor="start" font-weight="normal" class="">Whole-poem answering</text>
+<text x="113" y="925" font-size="16" text-anchor="start" font-weight="bold" class="">180.3 min · 43.0%</text>
+<rect x="505" y="884" width="17" height="17" fill="#81adbd"/>
+<text x="533" y="898" font-size="16" text-anchor="start" font-weight="normal" class="">Whole-poem feedback</text>
+<text x="533" y="925" font-size="16" text-anchor="start" font-weight="bold" class="">32.1 min · 7.7%</text>
+<rect x="925" y="884" width="17" height="17" fill="#d9e1e5"/>
+<text x="953" y="898" font-size="16" text-anchor="start" font-weight="normal" class="">Other practice</text>
+<text x="953" y="925" font-size="16" text-anchor="start" font-weight="bold" class="">207.0 min · 49.4%</text>
+<text x="75" y="984" font-size="14" text-anchor="start" font-weight="normal" class="muted">Answering time includes retrieval, typing and editing; feedback time runs from submission until leaving the whole-poem prompt.</text>
+<text x="75" y="1009" font-size="14" text-anchor="start" font-weight="normal" class="muted">“Other practice” includes line, passage and gap exercises. These shares use six-poem practice time, not the full eight-hour budget.</text>
+<text x="75" y="1034" font-size="14" text-anchor="start" font-weight="normal" class="muted">A first score ≥90% depends on when the app tested the whole poem; it is not necessarily the earliest time you could achieve it.</text>
+</svg>
