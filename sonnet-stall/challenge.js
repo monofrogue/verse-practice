@@ -41,11 +41,6 @@ const methods = {
   G:'Type the missing words',
   S:'Recall each line and self-judge'
 };
-const descriptions = {
-  R:'Keep the whole poem on screen and memorise it your own way.',
-  G:'Fill in gaps that grow as you remember the line. Earlier lines come back for review.',
-  S:'Hide each line, say it from memory, then reveal it and rate your recall.'
-};
 function nextAssignment(known) {
   const choices=poemIds.filter(n=>!known.includes(n));
   return choices.length ? choices[Math.floor(Math.random()*choices.length)] : null;

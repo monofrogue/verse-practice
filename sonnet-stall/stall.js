@@ -1,6 +1,5 @@
 'use strict';
 const app = document.querySelector('#app');
-const mode = document.querySelector('#mode');
 const ns = 'verse-stall/v1/';
 const activeKey = ns + 'active';
 const printedEntry = 'public';
@@ -13,7 +12,7 @@ const on = (id,fn) => document.getElementById(id).addEventListener('click',fn);
 const statusBox = '<p class="error" id="status" role="status"></p>';
 let active, run, phoneKey, attempt, screen;
 function page(kind,label,html) {
-  screen=kind; mode.textContent=label;
+  screen=kind; document.title=label+' · Sonnet challenge';
   app.className=kind==='board'?'board':['phone','practice','ticket'].includes(kind)?'practice':'';
   app.innerHTML=html;
   window.scrollTo(0,0);
@@ -41,13 +40,7 @@ function host() {
     return;
   }
   sessionStorage.removeItem(testKey);
-  page('host','Test desk','<div class="eyebrow">The Sonnet Challenge</div><h1>The test desk</h1><section>'+
-    '<h2>Ready to recite?</h2><p class="lede">Put your phone aside after reading the finish code. Type what you remember on this laptop.</p>'+
-    '<form id="start-test"><label for="ticket">Finish code from your phone</label><input id="ticket" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX">'+statusBox+'<button>Open my test</button></form>'+
-    '<details class="host-tools"><summary>Stall setup</summary><p>Extend your desktop. Open the leaderboard, move that window to monitor two and make it full screen.</p>'+
-    '<p><a class="button secondary" href="#board" target="_blank" rel="noopener">Open leaderboard</a></p>'+
-    '<p><a href="sonnet-challenge-poster.pdf" target="_blank" rel="noopener">Print the participant QR poster</a> · <a href="./index.html" target="_blank" rel="noopener">Preview phone practice</a></p>'+
-    '<div class="actions">'+button('export','Download results',true)+button('new-board','Start a fresh leaderboard',true)+'</div></details></section>');
+  page('host','Test desk','<h1>Test desk</h1><form id="start-test"><label for="ticket">Finish code from your phone</label><input id="ticket" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX">'+statusBox+'<button>Start test</button></form>');
   document.querySelector('#start-test').onsubmit=e=>{
     e.preventDefault();
     try{
@@ -57,17 +50,21 @@ function host() {
       attempt={event:active.id,code:ticket.code,poem:ticket.poem,method:ticket.method,draft:''};put(sessionStorage,testKey,attempt);testScreen();
     }catch(error){setStatus(error.message);}
   };
+}
+function manage(){
+  active=station();
+  page('manage','Event controls','<h1>Event controls</h1><div class="actions"><a href="#desk">Test desk</a><a href="#board" target="_blank" rel="noopener">Leaderboard</a><a href="sonnet-challenge-poster.pdf">Poster</a></div><div class="actions">'+button('export','Download results',true)+button('new-board','New leaderboard',true)+'</div>');
   on('export',exportResults);
   on('new-board',()=>{
     if(!confirm('Start an empty leaderboard? Current participants should finish first. Download any results you want to keep.'))return;
-    const fresh=freshStation();fresh.acceptAfter=fresh.created;put(localStorage,activeKey,fresh);host();
+    const fresh=freshStation();fresh.acceptAfter=fresh.created;put(localStorage,activeKey,fresh);manage();
   });
 }
 function hintKey(){return ns+'hints/'+attempt.event+'/'+attempt.code;}
 function hintRecord(){return get(localStorage,hintKey())||{shown:[],word:0,line:0};}
 function testScreen() {
-  page('test','Laptop recall','<div class="eyebrow">Laptop recall</div><h1>Sonnet '+attempt.poem+'</h1><p>Type as much as you remember, in order. You can leave gaps. Line breaks, capitals and punctuation are optional.</p>'+
-    '<form id="submit-test"><label for="draft">Your recall</label><textarea id="draft" maxlength="4000" rows="13" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><p class="small">Hints append to the end of your answer. A line hint supplies the rest of the current line. Supplied words earn no points.</p><div class="actions"><button id="word-hint" class="secondary" type="button">Give me the next word</button><button id="line-hint" class="secondary" type="button">Give me the next line</button></div><p class="small" role="status" id="hint-status"></p><div class="actions"><button>Finish and score</button>'+ '<button id="cancel-test" class="secondary" type="button">Leave test</button></div></form>');
+  page('test','Laptop recall','<h1>Sonnet '+attempt.poem+'</h1>'+
+    '<form id="submit-test"><label for="draft">Type what you remember</label><textarea id="draft" maxlength="4000" rows="13" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><p class="small">Hinted words earn no points.</p><div class="actions"><button id="word-hint" class="secondary" type="button">Give me the next word</button><button id="line-hint" class="secondary" type="button">Give me the next line</button></div><p class="small" role="status" id="hint-status"></p><div class="actions"><button>Finish and score</button>'+ '<button id="cancel-test" class="secondary" type="button">Leave test</button></div></form>');
   const draft=document.querySelector('#draft');draft.value=attempt.draft;draft.focus();
   draft.oninput=()=>{attempt.draft=draft.value;put(sessionStorage,testKey,attempt);};
   const status=document.querySelector('#hint-status');
@@ -98,8 +95,8 @@ function testScreen() {
 }
 function percent(s){return (100*s.points/s.total).toFixed(1)+'%';}
 function nameScreen() {
-  page('name','Test result','<div class="eyebrow">Sonnet '+attempt.poem+'</div><h1>Your recall</h1><div class="score">'+percent(attempt.score)+'</div><p>'+attempt.score.points+' of '+attempt.score.total+' word points. Missing, extra and incorrect words cost one point each. Supplied words earn no points. Hints supplied '+(attempt.score.hintedWords||0)+' word points.</p>'+
-    '<form id="post"><label for="alias">Name for the public leaderboard</label><input id="alias" maxlength="24" placeholder="Name or nickname" autocomplete="off"><p class="small">Leave blank to appear as Anonymous. Posting shows your name and score on the second monitor. Finishing privately keeps only an unnamed result for the organiser.</p>'+
+  page('name','Test result','<div class="eyebrow">Sonnet '+attempt.poem+'</div><h1>Your recall</h1><div class="score">'+percent(attempt.score)+'</div><p>'+attempt.score.points+' of '+attempt.score.total+' points.</p>'+
+    '<form id="post"><label for="alias">Name for the public leaderboard</label><input id="alias" maxlength="24" placeholder="Name or nickname" autocomplete="off"><p class="small">Leave blank for Anonymous. Private scores are saved without a name.</p>'+
     '<div class="actions"><button>Add to leaderboard</button><button id="private" type="button" class="secondary">Finish privately</button></div></form>');
   function finish(visible){
     if(!localStorage.getItem(resultKey(attempt.code))){
@@ -128,9 +125,9 @@ function board() {
     previous=displayed;
     return '<tr><td>'+rank+'</td><td>'+esc(row.name)+'</td><td>'+row.poem+'</td><td class="num">'+displayed+'</td></tr>';
   }).join('');
-  page('board','Live leaderboard','<div class="eyebrow">The Sonnet Challenge</div><h1>Leaderboard</h1><section>'+
-    (rows?'<table><thead><tr><th>Rank</th><th>Name</th><th>Sonnet</th><th class="num">Recall</th></tr></thead><tbody>'+rows+'</tbody></table><p class="small">'+(sorted.length>10?'Top 10 · ':'')+sorted.length+' posted '+(sorted.length===1?'score':'scores')+'</p>':'<p class="empty">The first score will appear here.</p>')+
-    '<p class="small">Scores show the percentage of the whole poem recalled. Supplied words earn no points. Equal scores share a rank.</p></section>');
+  page('board','Live leaderboard','<h1>Leaderboard</h1><section>'+
+    (rows?'<table><thead><tr><th>Rank</th><th>Name</th><th>Sonnet</th><th class="num">Recall</th></tr></thead><tbody>'+rows+'</tbody></table><p class="small">'+(sorted.length>10?'Top 10 · ':'')+sorted.length+' posted '+(sorted.length===1?'score':'scores')+'</p>':'<p class="empty">No scores yet.</p>')+
+    '</section>');
 }
 function phone(eventId) {
   phoneKey=ns+'phone/'+eventId;
@@ -140,14 +137,14 @@ function phone(eventId) {
   let assignment=get(localStorage,key);
   if(!assignment){assignment={known:[],poem:nextAssignment([])};put(localStorage,key,assignment);}
   if(!assignment.poem){
-    page('phone','Phone practice','<div class="eyebrow">The Sonnet Challenge</div><h1>You know all three.</h1><p>This round uses unfamiliar poems. Thank you for checking.</p>'+button('next-visitor','Next participant',true));
+    page('phone','Phone practice','<h1>You know all three.</h1>'+button('next-visitor','Next participant',true));
     on('next-visitor',()=>{localStorage.removeItem(key);phone(eventId);});
     return;
   }
   const n=assignment.poem;
-  page('phone','Phone practice','<div class="eyebrow">Your random assignment</div><h1>Sonnet '+n+'</h1><p class="verse">'+esc(poems[n][0])+'</p>'+
-    button('known','I already know this one',true)+'<h2 class="method-title">How will you learn it?</h2><p class="small">Choosing a method starts your fifteen minutes.</p>'+
-    Object.entries(methods).map(([id,name])=>'<button class="choice" data-method="'+id+'"><strong>'+name+'</strong><span>'+descriptions[id]+'</span></button>').join(''));
+  page('phone','Phone practice','<h1>Sonnet '+n+'</h1><p class="verse">'+esc(poems[n][0])+'</p>'+
+    button('known','I already know this one',true)+'<h2 class="method-title">Start 15 minutes</h2>'+
+    Object.entries(methods).map(([id,name])=>'<button class="choice" data-method="'+id+'"><strong>'+name+'</strong></button>').join(''));
   on('known',()=>{
     assignment.known.push(n);assignment.poem=nextAssignment(assignment.known);
     put(localStorage,key,assignment);phone(eventId);
@@ -172,7 +169,7 @@ function practice() {
   const lines=poems[run.poem],i=run.line;
   const strip='<div class="strip"><span class="eyebrow">Sonnet '+run.poem+'</span><span class="clock"><b id="clock">'+remaining()+'</b> left</span></div>';
   if(run.method==='R'){
-    page('practice','Read the poem',strip+'<h1>Sonnet '+run.poem+'</h1>'+poemText(lines));
+    page('practice','Read the poem',strip+poemText(lines));
     return;
   }
   if(run.method==='G'){gapPractice(strip);return;}
@@ -186,8 +183,8 @@ function practice() {
     const show=run.stage==='study'||run.stage==='check';
     content='<p class="eyebrow">Line '+(i+1)+' of 14</p><div class="card">'+
       (i?'<p class="small">Preceding line</p><p class="verse cue">'+esc(lines[i-1])+'</p>':'<p class="small">Opening line</p>')+
-      (show?'<p class="verse">'+esc(lines[i])+'</p>':'<h2>'+ (i?'What comes next?':'How does the poem begin?')+'</h2><p>Say the line aloud or to yourself, then check it.</p>')+'</div>';
-    if(run.stage==='check')content+='<p>How did you do?</p><div class="actions">'+button('again','Missed it',true)+button('hard','Got it slowly',true)+button('good','Got it')+'</div>';
+      (show?'<p class="verse">'+esc(lines[i])+'</p>':'<h2>'+ (i?'What comes next?':'How does the poem begin?')+'</h2>')+'</div>';
+    if(run.stage==='check')content+='<div class="actions">'+button('again','Missed it',true)+button('hard','Got it slowly',true)+button('good','Got it')+'</div>';
     else content+='<div class="actions">'+(show?button('hide','Hide and recall'):button('show','Check the line'))+'</div>';
   }
   page('practice','Line recall',strip+content+
@@ -243,10 +240,7 @@ function gapPractice(strip){
 }
 function finishPhone() {
   const formatted=run.ticket.slice(0,4)+'-'+run.ticket.slice(4,8)+'-'+run.ticket.slice(8);
-  page('ticket','Time for the test','<div class="eyebrow">Sonnet '+run.poem+' · Time is up</div><h1>Over to the laptop.</h1>'+
-    '<p>Show this finish code at the test desk. If someone is typing, keep this screen open while you wait.</p><div class="code">'+formatted+'</div>'+
-    '<p class="small">The code identifies your sonnet. You’ll choose a display name after the test.</p>'+
-    '<details><summary>Another participant on this phone?</summary><p>Keep the finish code until the test is submitted.</p>'+button('new-phone','Start another participant',true)+'</details>');
+  page('ticket','Finish code','<h1>Finish code</h1><div class="code">'+formatted+'</div><p>Enter this code on the laptop.</p><details><summary>Next participant</summary>'+button('new-phone','Start again',true)+'</details>');
   on('new-phone',()=>{if(confirm('Have you finished with this code?')){localStorage.removeItem(phoneKey);route();}});
 }
 function tick(){
@@ -257,7 +251,8 @@ function tick(){
 }
 function route() {
   const hash=location.hash.slice(1);
-  if(hash==='board')board();
+  if(hash==='manage')manage();
+  else if(hash==='board')board();
   else if(/^practice-[0-9A-HJKMNP-TV-Z]{7}$/.test(hash))phone(hash.slice(9));
   else if(hash==='desk')host();
   else phone(printedEntry);
