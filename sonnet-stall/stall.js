@@ -15,6 +15,10 @@ function page(kind,label,html) {
   screen=kind; document.title=label+' · Sonnet challenge';
   app.className=kind==='board'?'board':['phone','practice','ticket'].includes(kind)?'practice':'';
   app.innerHTML=html;
+  if(kind==='practice'){
+    app.insertAdjacentHTML('beforeend','<div class="actions">'+button('finish-learning','Finish learning session now',true)+'</div>');
+    on('finish-learning',finishLearningNow);
+  }
   window.scrollTo(0,0);
 }
 function setStatus(message){document.querySelector('#status').textContent=message;}
@@ -237,6 +241,20 @@ function gapPractice(strip){
     if(!run.gapCorrect)run.gapMissed=true;
     transition('gap-feedback');
   };
+}
+function finishLearningNow(){
+  if(!confirm('Finish learning and go to the test?'))return;
+  const saved=get(localStorage,phoneKey);
+  if(!saved){route();return;}
+  run=saved;
+  const now=Date.now();
+  if(now<run.end){
+    const method=run.method||'S';
+    run.end=now;
+    run.ticket=method+makeTicket('print-'+method,run.poem,now,randomNumber()%32768);
+    saveRun();
+  }
+  finishPhone();
 }
 function finishPhone() {
   const formatted=run.ticket.slice(0,4)+'-'+run.ticket.slice(4,8)+'-'+run.ticket.slice(8);
