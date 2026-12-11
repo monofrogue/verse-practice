@@ -147,14 +147,15 @@ function phone(eventId) {
   }
   const n=assignment.poem;
   page('phone','Phone practice','<h1>Sonnet '+n+'</h1><p class="verse">'+esc(poems[n][0])+'</p>'+
-    button('known','I already know this one',true)+'<h2 class="method-title">Start 15 minutes</h2>'+
-    Object.entries(methods).map(([id,name])=>'<button class="choice" data-method="'+id+'"><strong>'+name+'</strong></button>').join(''));
+    button('known','I already know this one',true)+
+    Object.entries(methods).map(([id,name])=>'<button class="choice" data-method="'+id+'"><strong>'+name+'</strong> (and start the timer)</button>').join(''));
   on('known',()=>{
     assignment.known.push(n);assignment.poem=nextAssignment(assignment.known);
     put(localStorage,key,assignment);phone(eventId);
   });
   for(const choice of document.querySelectorAll('[data-method]'))choice.onclick=()=>{
     run=newPractice(n,Date.now(),choice.dataset.method);
+    if(run.method==='G')startGapLadder();
     saveRun();localStorage.removeItem(key);practice();
   };
 
@@ -166,6 +167,7 @@ function remaining(){
 }
 function transition(stage) {
   if(Date.now()>=run.end){finishPhone();return;}
+  if(stage==='recall')delete run.delayed;
   run.stage=stage;saveRun();practice();
 }
 function practice() {
@@ -176,8 +178,23 @@ function practice() {
     page('practice','Read the poem',strip+poemText(lines));
     return;
   }
-  if(run.method==='G'){gapPractice(strip);return;}
+  // An older save has no record of when its lines were last visible.
+  if(!run.exposures){
+    const known=run.ladder?Object.keys(run.ladder.reviews).map(Number):run.cards.map(c=>c.line);
+    showLines(run,known,Date.now());showLines(run,[],Date.now());
+  }
+  if(run.method==='G'){
+    if(run.ladder)ladderPractice(strip);else gapPractice(strip);
+    return;
+  }
+  if(run.stage==='spacing'){spacingPractice(strip,run.cards);return;}
   const whole=['whole','compare'].includes(run.stage);
+  const cue=i?[i-1]:[];
+  const all=lines.map((_,j)=>j);
+  const shown=whole?(run.stage==='compare'?all:[]):run.stage==='recall'?cue:[...cue,i];
+  showLines(run,shown,Date.now());
+  if(run.stage==='recall')run.delayed??=independent(run,i,Date.now());
+  saveRun();
   let content;
   if(whole) {
     content='<h2>From the beginning</h2><p>Say as much of the poem as you can, in order.</p>'+
@@ -193,6 +210,11 @@ function practice() {
   }
   page('practice','Line recall',strip+content+
     (!whole?'<details><summary>Read the whole sonnet</summary><p>'+lines.map(esc).join('<br>')+'</p></details>':''));
+  const peek=app.querySelector('details');
+  if(peek)peek.ontoggle=()=>{
+    if(peek.open && run.stage==='recall')run.delayed=false;
+    showLines(run,peek.open?all:shown,Date.now());saveRun();
+  };
   if(whole) {
     on('whole-toggle',()=>transition(run.stage==='compare'?'whole':'compare'));
     on('return-line',()=>{
@@ -201,10 +223,10 @@ function practice() {
   }else if(run.stage==='check'){
     for(const rating of ['again','hard','good'])on(rating,()=>{
       if(Date.now()>=run.end){finishPhone();return;}
-      rateLine(run,rating,Date.now());saveRun();practice();
+      showLines(run,[],Date.now());rateLine(run,rating,Date.now());saveRun();practice();
     });
   }else if(run.stage==='study')on('hide',()=>transition('recall'));
-  else on('show',()=>transition('check'));
+  else on('show',()=>{workedOn(run,[i]);transition('check');});
 }
 function poemText(lines){
   return '<div class="poem-text">'+lines.map((l,i)=>'<div'+([4,8,12].includes(i)?' class="stanza"':'')+'>'+esc(l)+'</div>').join('')+'</div>';
@@ -224,13 +246,9 @@ function gapPractice(strip){
     on('gap-next',()=>{
       if(Date.now()>=run.end){finishPhone();return;}
       if(!run.gapCorrect){run.gapDraft='';transition('recall');return;}
-      const card=run.cards[i];
-      if(!run.gapMissed)card.gapSize=(card.gapSize||1)+1;
-      rateLine(run,run.gapMissed?'hard':'good',Date.now());
-      delete run.gapMissed;
-      // With every line introduced, continue with the earliest scheduled gap.
-      if(run.stage==='whole'){run.line=run.cards.slice().sort((a,b)=>a.due-b.due)[0].line;run.stage='recall';}
-      delete run.gapDraft;delete run.gapCorrect;saveRun();practice();
+      // Finish the current prompt in an older saved run before switching to its stanza.
+      startGapLadder(Math.floor(i/4)*4);
+      delete run.gapDraft;delete run.gapCorrect;delete run.gapMissed;saveRun();practice();
     });return;
   }
   const input=document.querySelector('#gap-answer');
@@ -241,6 +259,194 @@ function gapPractice(strip){
     if(!run.gapCorrect)run.gapMissed=true;
     transition('gap-feedback');
   };
+}
+// Each stanza moves through nested gaps, then independent recall from the preceding line.
+function startGapLadder(first=0){
+  const lines=poems[run.poem];
+  run.ladder={first,next:first,round:1,anchors:lines.map(line=>randomNumber()%line.split(/\s+/).length),reviews:{},task:null};
+  setLadderTask('read',stanzaLines());
+}
+function stanzaLines(){
+  const first=run.ladder.first;
+  return poems[run.poem].slice(first,first+4).map((_,i)=>first+i);
+}
+function setLadderTask(kind,lines){
+  run.ladder.task={kind,lines,pending:lines.slice(),drafts:{}};
+}
+function lineGap(i,repair=false){
+  const {anchors,round}=run.ladder;
+  const words=poems[run.poem][i].split(/\s+/);
+  const size=repair?words.length-1:Math.min(round,words.length-1);
+  const start=Math.max(0,Math.min(words.length-size,anchors[i]-Math.floor((size-1)/2)));
+  return {before:words.slice(0,start).join(' '),answer:words.slice(start,start+size).join(' '),after:words.slice(start+size).join(' '),canGrow:size<words.length-1};
+}
+// Give the learner something else to retrieve while the next check becomes due.
+function spacingPractice(strip,cards){
+  const now=Date.now();
+  showLines(run,[],now);
+  const pending=cards.filter(c=>!c.confirmed).sort((a,b)=>a.due-b.due);
+  const target=pending[0];
+  const other=cards.find(c=>c.line!==target.line);
+  const prompt=other?'Practise line '+(other.line+1)+' aloud from memory.':'Say the lines you remember aloud.';
+  page('practice','Spaced practice',strip+'<p>'+prompt+'</p>'+button('spaced-done','Done'));
+  on('spaced-done',()=>{
+    if(other)workedOn(run,[other.line]);
+    saveRun();
+    if(!resumeDueCheck()){
+      const done=document.querySelector('#spaced-done');done.disabled=true;
+      done.textContent='Next check shortly';
+    }
+  });
+  saveRun();
+}
+function resumeDueCheck(){
+  const now=Date.now();
+  if(now>=run.end){finishPhone();return true;}
+  const b=run.ladder;
+  const cards=b?Object.values(b.reviews):run.cards;
+  const next=cards.filter(c=>!c.confirmed&&c.due<=now&&independent(run,c.line,now))
+    .sort((a,b)=>a.due-b.due)[0];
+  if(!next)return false;
+  if(b)setLadderTask('recall',[next.line]);
+  else{run.line=next.line;run.stage='recall';delete run.delayed;}
+  saveRun();practice();return true;
+}
+function reviewBetweenRounds(){
+  const b=run.ladder;
+  const current=stanzaLines();
+  const due=Object.keys(b.reviews).map(Number).filter(i=>!current.includes(i)&&b.reviews[i].due<=Date.now()&&independent(run,i,Date.now()))
+    .sort((i,j)=>b.reviews[i].due-b.reviews[j].due);
+  if(!due.length)return;
+  b.resume=b.task;
+  setLadderTask('recall',[due[0]]);
+}
+function advanceLadder(){
+  const b=run.ladder,t=b.task,lines=stanzaLines();
+  if(t.kind==='read'){setLadderTask('gap',lines);return;}
+  if(t.missed.length){
+    if(t.kind==='recall'){
+      for(const i of t.missed){
+        b.reviews[i]={line:i,confirmed:false,interval:0,due:Date.now()+firstCheckDelay};
+      }
+      b.retry=t.lines;
+      b.repaired=t.missed;
+      setLadderTask('repair',t.missed);
+    }else{
+      t.pending=t.missed;t.drafts={};delete t.missed;
+    }
+    return;
+  }
+  if(t.kind==='repair'){
+    setLadderTask('recall',b.retry);delete b.retry;return;
+  }
+  if(t.kind==='gap'){
+    if(lines.some(i=>lineGap(i).canGrow)){
+      b.round++;setLadderTask('gap',lines);reviewBetweenRounds();
+    }else setLadderTask('recall',[b.next]);
+    return;
+  }
+  for(const i of t.lines){
+    const card=b.reviews[i]??={line:i};
+    card.line=i;
+    gradePractice(card,t.delayed?.includes(i)&&!b.repaired?.includes(i),false,Date.now());
+  }
+  const repaired=!!b.repaired;
+  delete b.repaired;
+  if(b.resume){b.task=b.resume;delete b.resume;return;}
+  const all=poems[run.poem].map((_,i)=>i);
+  if(t.lines.length===all.length){
+    b.verifyWhole=true;
+    for(const i of all){
+      if(!t.delayed?.includes(i)||repaired){
+        b.reviews[i]={line:i,confirmed:false,interval:0,due:Date.now()+firstCheckDelay};
+      }
+    }
+  }
+  if(!b.checking && b.next<lines.at(-1)){
+    setLadderTask('recall',[++b.next]);return;
+  }
+  // Older saves used the review entry itself as proof of mastery.
+  // Their previous work is intact, but still needs an independent check.
+  const pending=Object.entries(b.reviews).filter(([,c])=>!c.confirmed);
+  if(pending.length){
+    b.checking=true;
+    for(const [i,c] of pending)c.line=Number(i);
+    const next=pending.map(([,c])=>c).filter(c=>c.due<=Date.now()&&independent(run,c.line,Date.now()))
+      .sort((a,b)=>a.due-b.due)[0];
+    if(next)setLadderTask('recall',[next.line]);
+    else setLadderTask('spacing',lines);
+    return;
+  }
+  delete b.checking;
+  if(b.verifyWhole){delete b.verifyWhole;setLadderTask('complete',all);return;}
+  const unlearned=all.find(i=>!b.reviews[i]);
+  if(unlearned!==undefined){
+    b.first=b.next=unlearned;b.round=1;setLadderTask('read',stanzaLines());return;
+  }
+  setLadderTask('recall',all);
+}
+function ladderPractice(strip){
+  const b=run.ladder,t=b.task,lines=poems[run.poem],recall=t.kind==='recall';
+  if(t.kind==='spacing'){spacingPractice(strip,Object.values(b.reviews));return;}
+  const cue=t.lines[0]>0?[t.lines[0]-1]:[];
+  const shown=recall&&!t.missed?cue:t.kind==='complete'?[]:[...cue,...t.lines];
+  showLines(run,shown,Date.now());
+  if(recall&&!t.missed)t.delayed??=t.lines.filter(i=>independent(run,i,Date.now()));
+  saveRun();
+  if(t.kind==='complete'){
+    page('practice','Sonnet recalled',strip+'<h2>Sonnet recalled</h2>'+button('repeat-recall','Practise again',true));
+    on('repeat-recall',()=>{setLadderTask('recall',t.lines);saveRun();practice();});
+    return;
+  }
+  const first=t.lines[0],last=t.lines.at(-1);
+  const label=first===last?'Line '+(first+1):'Lines '+(first+1)+'–'+(last+1);
+  let html=strip+'<p class="eyebrow">'+label+'</p>';
+  if(first>0)html+='<p class="small">Preceding line</p><p class="cue">'+esc(lines[first-1])+'</p>';
+  if(t.kind==='read'){
+    page('practice','Typed gap fill',html+poemText(t.lines.map(i=>lines[i]))+button('gap-start','Hide words'));
+    on('gap-start',move);return;
+  }
+  if(recall&&!t.missed)html+=t.lines.length===1?'<p>Type the line from memory.</p>':'<p>Type the sonnet from memory.</p>';
+  html+='<form id="ladder-form">';
+  for(const i of t.lines){
+    if(!t.pending.includes(i)){html+='<p>'+esc(lines[i])+'</p>';continue;}
+    const g=recall?{before:'',answer:lines[i],after:''}:lineGap(i,t.kind==='repair');
+    let middle;
+    if(t.missed){
+      middle=t.missed.includes(i)?'<span class="error"><del>'+esc(t.drafts[i]||'—')+'</del> <strong>'+esc(g.answer)+'</strong></span>':esc(g.answer);
+    }else{
+      const name=recall?'Recall line ':'Missing words on line ';
+      middle='<input data-gap-line="'+i+'" aria-label="'+name+(i+1)+'" style="display:inline-block;width:min(100%,'+(recall?42:Math.min(36,Math.max(8,g.answer.length+3)))+'ch)" maxlength="300" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="'+esc(t.drafts[i]||'')+'">';
+    }
+    html+='<p>'+[esc(g.before),middle,esc(g.after)].filter(Boolean).join(' ')+'</p>';
+  }
+  if(t.missed){
+    const next=t.missed.length?(recall?'Repair missed lines':'Retry missed gaps'):t.kind==='gap'&&t.lines.some(i=>lineGap(i).canGrow)?'Widen gaps':'Continue';
+    html+='<p role="status">'+(t.missed.length?t.missed.length+' to retry.':'Correct.')+'</p>'+button('gap-advance',next);
+  }else html+='<button>'+(recall?'Check recall':'Check gaps')+'</button>';
+  page('practice','Typed gap fill',html+'</form>');
+  const form=document.querySelector('#ladder-form');
+  const fields=[...form.querySelectorAll('input')];
+  fields.forEach((input,j)=>{
+    input.oninput=()=>{t.drafts[input.dataset.gapLine]=input.value;saveRun();};
+    input.enterKeyHint=j===fields.length-1?'done':'next';
+    input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&fields[j+1]){e.preventDefault();fields[j+1].focus();}};
+  });
+  form.onsubmit=e=>{
+    e.preventDefault();
+    if(Date.now()>=run.end){finishPhone();return;}
+    if(t.missed){move();return;}
+    workedOn(run,t.pending);
+    t.missed=t.pending.filter(i=>{
+      const expected=recall?lines[i]:lineGap(i,t.kind==='repair').answer;
+      return align(expected,t.drafts[i]||'').some(op=>op.kind!=='ok');
+    });
+    saveRun();practice();
+  };
+  function move(){
+    if(Date.now()>=run.end){finishPhone();return;}
+    showLines(run,[],Date.now());advanceLadder();saveRun();practice();
+  }
 }
 function finishLearningNow(){
   if(!confirm('Finish learning and go to the test?'))return;
@@ -265,7 +471,10 @@ function tick(){
   if(screen!=='practice')return;
   if(Date.now()>=run.end){finishPhone();return;}
   document.querySelector('#clock').textContent=remaining();
-  if(run.stage==='whole'&&nextDue(run,Date.now())){saveRun();practice();}
+  if(run.ladder?.task.kind==='spacing'||run.stage==='spacing'){resumeDueCheck();return;}
+  if(run.method!=='G'&&run.stage==='whole'&&run.cards.some(c=>c.due<=Date.now()&&independent(run,c.line,Date.now()))){
+    chooseSelfLine(run,Date.now());saveRun();practice();
+  }
 }
 function route() {
   const hash=location.hash.slice(1);

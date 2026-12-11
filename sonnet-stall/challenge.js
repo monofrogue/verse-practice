@@ -58,33 +58,58 @@ function newPractice(poem, now, method='S') {
   return {poem, end, method, ticket:method+makeTicket('print-'+method,poem,end,randomNumber()%32768),
     cards:[{line:0,interval:0,due:now}], line:0, stage:'study'};
 }
-function rateLine(run, rating, now) {
-  const card = run.cards[run.line];
-  if (rating === 'again') {
-    card.interval = 0;
-    card.due = now;
-    run.stage = 'study';
-    return;
+// Immediate practice is followed by a short check. Only a later, unaided
+// retrieval after other material can confirm the line or lengthen its interval.
+const firstCheckDelay=30000;
+function showLines(run,lines,now){
+  run.exposures??={};
+  const previous=run.visible||[];
+  for(const i of new Set([...previous,...lines])){
+    if(previous.includes(i)!==lines.includes(i))run.exposures[i]={at:now,intervening:false};
   }
-  card.interval = rating === 'hard' ? 30000 : Math.min(300000, (card.interval || 30000) * 2);
-  card.due = now + card.interval;
-  const due = run.cards.filter(c => c.due <= now).sort((a,b) => a.due - b.due);
-  let next = due[0];
-  if (!next && run.cards.length < poems[run.poem].length) {
-    next = {line:run.cards.length, interval:0, due:now};
-    run.cards.push(next);
-    run.stage = 'study';
-  } else {
-    // Once all lines have been introduced, bridge the wait with whole-poem recall.
-    if (!next) {run.stage = 'whole'; return;}
-    run.stage = 'recall';
-  }
-  run.line = next.line;
+  run.visible=lines;
 }
-function nextDue(run, now) {
-  const next = run.cards.slice().sort((a,b) => a.due-b.due)[0];
-  if (next.due <= now) {run.line = next.line; run.stage = 'recall'; return true;}
-  return false;
+function workedOn(run,lines){
+  for(const [i,exposure] of Object.entries(run.exposures||{})){
+    if(!lines.includes(Number(i))&&!run.visible?.includes(Number(i)))exposure.intervening=true;
+  }
+}
+function independent(run,i,now){
+  const seen=run.exposures?.[i];
+  return !!seen?.intervening&&!run.visible?.includes(i)&&now-seen.at>=firstCheckDelay;
+}
+function gradePractice(card,delayed,slow,now){
+  if(delayed){
+    card.confirmed=true;
+    card.interval=slow?60000:Math.min(300000,Math.max(60000,(card.interval||0)*2));
+    card.due=now+card.interval;
+  }else if(!card.confirmed){
+    card.interval=0;
+    card.due=now+firstCheckDelay;
+  }
+}
+function chooseSelfLine(run,now){
+  const due=run.cards.filter(c=>c.due<=now&&independent(run,c.line,now))
+    .sort((a,b)=>Number(!!a.confirmed)-Number(!!b.confirmed)||a.due-b.due)[0];
+  if(due){
+    run.line=due.line;run.stage='recall';
+  }else if(run.cards.length<poems[run.poem].length&&run.cards.filter(c=>!c.confirmed).length<4){
+    run.line=run.cards.length;
+    run.cards.push({line:run.line,interval:0,due:now});
+    run.stage='study';
+  }else{
+    run.stage=run.cards.every(c=>c.confirmed)?'whole':'spacing';
+  }
+  delete run.delayed;
+}
+function rateLine(run,rating,now){
+  const card=run.cards[run.line];
+  if(rating==='again'){
+    card.confirmed=false;card.interval=0;card.due=now+firstCheckDelay;
+    run.stage='study';delete run.delayed;return;
+  }
+  gradePractice(card,run.delayed===true,rating==='hard',now);
+  chooseSelfLine(run,now);
 }
 function gapFor(run){
   const words=poems[run.poem][run.line].split(/\s+/);
